@@ -226,7 +226,7 @@ figure.photo video { width: 100%; display: block; }
   padding: 60px 20px;
   background:
     linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.45)),
-    url("../assets/img/slog1/12-hollywood-sign.jpg") center / cover no-repeat;
+    url("../assets/img/hero.jpg") center / cover no-repeat;
   color: #fff;
 }
 
