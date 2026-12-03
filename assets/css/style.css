@@ -378,3 +378,62 @@ figure.photo video { width: 100%; display: block; }
   .issue-hero { min-height: 320px; }
   .issue-hero h1 { font-size: 34px; }
 }
+
+/* Subscribe popup — appears over the page you're reading */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 100;
+}
+.modal-overlay.open { display: flex; }
+
+.modal {
+  background: #fff;
+  color: #333;
+  border-radius: 12px;
+  max-width: 420px;
+  width: 100%;
+  padding: 28px 24px 24px;
+  position: relative;
+  text-align: center;
+}
+.modal h2 { margin: 0 0 6px; font-size: 28px; }
+.modal p { color: #555; margin: 0 0 18px; }
+.modal form { display: flex; flex-direction: column; gap: 12px; }
+.modal input[type="email"] {
+  padding: 12px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-family: inherit;
+}
+.modal button[type="submit"] {
+  background: #2e4b34;
+  color: #fff;
+  border: none;
+  padding: 12px;
+  font-size: 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.modal button[type="submit"]:hover { background: #223826; }
+
+.modal-close {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  background: none;
+  border: none;
+  font-size: 28px;
+  line-height: 1;
+  color: #888;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+.modal-close:hover { color: #333; }
