@@ -106,9 +106,18 @@
         headers: { 'Accept': 'application/json' }
       }).then(function (res) {
         if (!res.ok) throw new Error('submit failed');
-        form.hidden = true;
         var ok = form.parentElement.querySelector('.subscribe-success');
         if (ok) ok.hidden = false;
+        if (form.closest('.modal-overlay')) {
+          // In the popup: the button becomes Done! and closes the popup
+          form.querySelectorAll('input, label').forEach(function (el) { el.style.display = 'none'; });
+          btn.disabled = false;
+          btn.type = 'button';
+          btn.textContent = 'Done!';
+          btn.addEventListener('click', function () { closeModal(); });
+        } else {
+          form.hidden = true;
+        }
       }).catch(function () {
         btn.disabled = false;
         btn.textContent = 'Try again';
