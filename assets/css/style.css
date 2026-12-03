@@ -218,18 +218,33 @@ figure.photo video { width: 100%; display: block; }
 
 /* Hero title page */
 .hero {
+  position: relative;
+  overflow: hidden;
   min-height: 520px;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
   padding: 60px 20px;
-  background:
-    linear-gradient(rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.32)),
-    url("../assets/img/hero.jpg") center / cover no-repeat;
   background-color: #2e4b34;
   color: #fff;
 }
+
+.hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.32));
+}
+
+.hero-text { position: relative; z-index: 1; }
 
 .hero h1 {
   margin: 0;
