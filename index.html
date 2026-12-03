@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=5">
+<link rel="stylesheet" href="assets/css/style.css?v=6">
 </head>
 <body>
 <nav class="topnav">
@@ -43,7 +43,7 @@
   <div class="subscribe-inner">
     <h2>Subscribe</h2>
     <p>if you wanna read the best stuff you&rsquo;ll read all week</p>
-    <form action="https://formsubmit.co/liamgreynolds1@gmail.com" method="POST">
+    <form data-ajax-subscribe action="https://formsubmit.co/liamgreynolds1@gmail.com" method="POST">
       <input type="hidden" name="_subject" value="New Daily Slog subscriber">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_captcha" value="false">
@@ -52,6 +52,7 @@
       <input id="subscribe-email" type="email" name="email" placeholder="Your email address" required>
       <button type="submit">Subscribe</button>
     </form>
+    <p class="subscribe-success" hidden>You're in — thanks for subscribing.</p>
   </div>
 </section>
 
@@ -64,7 +65,7 @@
     <button class="modal-close" id="modal-close" aria-label="Close">&times;</button>
     <h2 id="modal-title">Subscribe</h2>
     <p>if you wanna read the best stuff you&rsquo;ll read all week</p>
-    <form action="https://formsubmit.co/liamgreynolds1@gmail.com" method="POST">
+    <form data-ajax-subscribe action="https://formsubmit.co/liamgreynolds1@gmail.com" method="POST">
       <input type="hidden" name="_subject" value="New Daily Slog subscriber">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_captcha" value="false">
@@ -73,6 +74,7 @@
       <input id="modal-email" type="email" name="email" placeholder="Your email address" required>
       <button type="submit">Subscribe</button>
     </form>
+    <p class="subscribe-success" hidden>You're in — thanks for subscribing.</p>
   </div>
 </div>
 <script>
@@ -89,6 +91,29 @@
   overlay.addEventListener('click', function (e) { if (e.target === overlay) closeModal(); });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal();
+  });
+
+  // Smooth signup: collect the email without leaving the page
+  document.querySelectorAll('[data-ajax-subscribe]').forEach(function (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      btn.textContent = 'Subscribing…';
+      fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      }).then(function (res) {
+        if (!res.ok) throw new Error('submit failed');
+        form.hidden = true;
+        var ok = form.parentElement.querySelector('.subscribe-success');
+        if (ok) ok.hidden = false;
+      }).catch(function () {
+        btn.disabled = false;
+        btn.textContent = 'Try again';
+      });
+    });
   });
 })();
 </script>

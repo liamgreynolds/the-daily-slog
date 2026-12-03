@@ -437,3 +437,10 @@ figure.photo video { width: 100%; display: block; }
   padding: 4px 8px;
 }
 .modal-close:hover { color: #333; }
+
+/* Inline thanks after a smooth signup — no redirect away from the site */
+.subscribe-success {
+  color: #2e4b34;
+  font-weight: 400;
+  margin-top: 12px;
+}
