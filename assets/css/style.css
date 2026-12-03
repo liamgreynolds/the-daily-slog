@@ -368,3 +368,13 @@ figure.photo video { width: 100%; display: block; }
   white-space: nowrap;
 }
 .topnav a.nav-subscribe:hover { background: #e9efe6; color: #223826; }
+
+/* Issue cover — photo header with the issue title and dates */
+.issue-hero { min-height: 420px; }
+.issue-hero h1 { font-size: 52px; }
+.issue-hero .hero-subtitle { font-size: 21px; }
+
+@media (max-width: 600px) {
+  .issue-hero { min-height: 320px; }
+  .issue-hero h1 { font-size: 34px; }
+}
