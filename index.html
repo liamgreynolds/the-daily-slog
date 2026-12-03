@@ -3,22 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Weekly Slog — a newsletter by Liam Reynolds</title>
-<meta name="description" content="The Weekly Slog — a newsletter by Liam Reynolds, written from New Zealand for family.">
+<title>The Daily Slog — a daily to weekly newsletter from Liam</title>
+<meta name="description" content="The Daily Slog — a daily to weekly newsletter from Liam Reynolds, written from New Zealand for family.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-<header class="banner">
-  <h1>The Weekly Slog</h1>
-  <p class="subtitle">a newsletter by Liam Reynolds</p>
+<nav class="topnav">
+  <a class="home-link" href="index.html">The Daily Slog</a>
+  <details class="slog-menu">
+    <summary>All Slogs</summary>
+    <ul>
+      <li><a href="issues/001.html">Slog 1: Surgery and planes</a> <span class="date">3 December 2026</span></li>
+    </ul>
+  </details>
+</nav>
+
+<header class="hero">
+  <div class="hero-text">
+    <h1>The Daily Slog</h1>
+    <p class="hero-subtitle">a daily to weekly newsletter from Liam</p>
+  </div>
 </header>
 
 <main>
-  <section class="intro">
-    <p>A weekly note from New Zealand, for family. Short updates on what I&rsquo;m up to, where I&rsquo;ve been, and what&rsquo;s coming next — no inbox required, it all lives here.</p>
+  <section class="cta">
+    <a class="btn" href="issues/001.html">View the most recent slog</a>
   </section>
 
   <section class="latest">
@@ -39,8 +51,24 @@
   </section>
 </main>
 
+<section class="subscribe">
+  <div class="subscribe-inner">
+    <h2>Subscribe</h2>
+    <p>Get each new Slog in your inbox. One email per new issue, nothing else.</p>
+    <form action="https://formsubmit.co/liamgreynolds1@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="New Daily Slog subscriber">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="text" name="_honey" style="display:none">
+      <label class="visually-hidden" for="subscribe-email">Email address</label>
+      <input id="subscribe-email" type="email" name="email" placeholder="Your email address" required>
+      <button type="submit">Subscribe</button>
+    </form>
+  </div>
+</section>
+
 <footer>
-  <p>The Weekly Slog — a newsletter by Liam Reynolds</p>
+  <p>The Daily Slog — a newsletter by Liam Reynolds</p>
 </footer>
 </body>
 </html>
