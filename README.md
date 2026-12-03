@@ -2,7 +2,7 @@
 
 A newsletter by Liam Reynolds — a daily to weekly note from New Zealand, for family.
 
-Live at https://liamgreynolds.github.io/the-weekly-slog/
+Live at https://liamgreynolds.github.io/the-daily-slog/
 
 ## Adding a new issue
 
