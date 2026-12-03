@@ -158,3 +158,14 @@ footer {
 @media (max-width: 600px) {
   .photo-grid { grid-template-columns: 1fr; }
 }
+
+figure.photo { margin: 24px 0; }
+figure.photo img { width: 100%; display: block; }
+figure.photo figcaption {
+  margin-top: 8px;
+  font-size: 15px;
+  color: #555;
+  font-style: italic;
+  text-align: center;
+}
+.photo-grid figure.photo { margin: 0; }
