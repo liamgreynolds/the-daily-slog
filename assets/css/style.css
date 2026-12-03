@@ -10,13 +10,13 @@ body {
   background: #fdfcf8;
 }
 
-a { color: #1f4e5f; }
-a:hover { color: #0f2e3a; }
+a { color: #2e4b34; }
+a:hover { color: #1d2f22; }
 
 .banner {
   text-align: center;
   padding: 64px 20px 48px;
-  background: #1f4e5f;
+  background: #2e4b34;
   color: #fff;
 }
 
@@ -122,7 +122,7 @@ footer {
 .media-placeholder {
   margin: 24px 0;
   border: 1px dashed #999;
-  background: #f2efe8;
+  background: #e9efe6;
   min-height: 180px;
   display: flex;
   flex-direction: column;
@@ -179,7 +179,7 @@ figure.photo video { width: 100%; display: block; }
   justify-content: space-between;
   gap: 16px;
   padding: 14px 24px;
-  background: #1f4e5f;
+  background: #2e4b34;
   color: #fff;
   position: relative;
   z-index: 10;
@@ -213,7 +213,7 @@ figure.photo video { width: 100%; display: block; }
 }
 
 .slog-menu li { padding: 10px 18px; }
-.slog-menu li a { color: #1f4e5f; font-weight: 400; }
+.slog-menu li a { color: #2e4b34; font-weight: 400; }
 .slog-menu li .date { color: #666; font-size: 14px; margin-left: 6px; }
 
 /* Hero title page */
@@ -225,8 +225,9 @@ figure.photo video { width: 100%; display: block; }
   text-align: center;
   padding: 60px 20px;
   background:
-    linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.45)),
+    linear-gradient(rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.32)),
     url("../assets/img/hero.jpg") center / cover no-repeat;
+  background-color: #2e4b34;
   color: #fff;
 }
 
@@ -251,7 +252,7 @@ figure.photo video { width: 100%; display: block; }
 .cta { text-align: center; padding-top: 8px; }
 .btn {
   display: inline-block;
-  background: #1f4e5f;
+  background: #2e4b34;
   color: #fff;
   font-weight: 400;
   font-size: 19px;
@@ -259,11 +260,11 @@ figure.photo video { width: 100%; display: block; }
   border-radius: 999px;
   text-decoration: none;
 }
-.btn:hover { background: #16394a; color: #fff; }
+.btn:hover { background: #223826; color: #fff; }
 
 /* Subscribe */
 .subscribe {
-  background: #f2efe8;
+  background: #e9efe6;
   border-top: 1px solid #ddd;
   padding: 48px 20px 56px;
 }
@@ -292,12 +293,12 @@ figure.photo video { width: 100%; display: block; }
   font-size: 17px;
   font-weight: 400;
   color: #fff;
-  background: #1f4e5f;
+  background: #2e4b34;
   border: none;
   border-radius: 4px;
   cursor: pointer;
 }
-.subscribe button:hover { background: #16394a; }
+.subscribe button:hover { background: #223826; }
 
 .visually-hidden {
   position: absolute;
@@ -318,7 +319,7 @@ figure.photo video { width: 100%; display: block; }
 
 /* New character alert — reversed: dark blue box, white text */
 .character-alert {
-  background: #1f4e5f;
+  background: #2e4b34;
   color: #fff;
   padding: 28px 28px 24px;
   margin: 32px 0;
