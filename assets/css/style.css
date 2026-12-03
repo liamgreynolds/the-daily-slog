@@ -169,3 +169,5 @@ figure.photo figcaption {
   text-align: center;
 }
 .photo-grid figure.photo { margin: 0; }
+
+figure.photo video { width: 100%; display: block; }
