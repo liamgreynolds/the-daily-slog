@@ -315,3 +315,21 @@ figure.photo video { width: 100%; display: block; }
   .subscribe form { flex-direction: column; }
   .subscribe button { width: 100%; }
 }
+
+/* New character alert — reversed: dark blue box, white text */
+.character-alert {
+  background: #1f4e5f;
+  color: #fff;
+  padding: 28px 28px 24px;
+  margin: 32px 0;
+  border-radius: 8px;
+}
+
+.character-alert h3 {
+  color: #fff;
+  margin-top: 0;
+  letter-spacing: 0.04em;
+}
+
+.character-alert figure.photo { margin-bottom: 4px; }
+.character-alert figure.photo figcaption { color: rgba(255, 255, 255, 0.85); }
