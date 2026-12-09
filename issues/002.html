@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=7">
+<link rel="stylesheet" href="../assets/css/style.css?v=8">
 </head>
 <body>
 <nav class="topnav">
@@ -34,7 +34,7 @@
   </div>
 </header>
 
-<main class="issue">
+<main class="issue slog2">
   <p>Hello beloved family and friends, welcome back to the slog! If we must hit an episode recap, here&rsquo;s what happened last time:</p>
 
   <ul>
@@ -56,11 +56,11 @@
     <li>Likes to not reply to texts</li>
     <li>He is my boss</li>
   </ul>
+  <figure class="photo"><img src="../assets/img/slog2/01-max.jpg" alt="Max making a finger-gun gesture to his head"></figure>
   </div>
 
   <p>I met my new housemates, Toby and Liam (you will meet them a little later). Fast forward to the next day, the day before field camp. As I am the cook, there is a ton of food to organize, and Natasha soon arrived with an entire truckload full.</p>
 
-  <figure class="photo"><img src="../assets/img/slog2/01-housemate.jpg" alt="Liam&rsquo;s housemate making a finger-gun gesture to his head"></figure>
 
   <div class="character-alert">
   <h3>NEW CHARACTER ALERT: NATASHA WOZNIAK</h3>
@@ -76,12 +76,13 @@
 
   <p>At the start of the next day, we left for field camp. Field camp was two weeks long, with the first week being up in Arthur&rsquo;s Pass, and the second week being in Aoraki/Mt. Cook. It&rsquo;s now come to my mind that hearing all these places, you may not be so sure about where any of them actually are. Thankfully I also like to make maps, so I&rsquo;ll make some helpful maps along the way to show you where things are!</p>
 
-  <p>Now that we&rsquo;re all oriented, let&rsquo;s dive into field camp! The first days rolled through and everyone loved my food. These days were fairly rainy, so I kept myself busy making some maps for the 30 day map challenge! Here are the maps I made while at Cass!</p>
+  <p>Now that we&rsquo;re all oriented, let&rsquo;s dive into field camp! The first days rolled through and everyone loved my food. These days were fairly rainy, so I kept myself busy making some maps for the 30 day map challenge! Here are the four I made while at Cass!</p>
 
-  <div class="photo-grid">
+  <div class="photo-grid map-grid">
     <figure class="photo"><img src="../assets/img/slog2/map-song-of-the-rain-shadow.png" alt="Song of the Rain Shadow"><figcaption>Song of the Rain Shadow</figcaption></figure>
     <figure class="photo"><img src="../assets/img/slog2/map-snowtober.png" alt="Snowtober"><figcaption>Snowtober</figcaption></figure>
     <figure class="photo"><img src="../assets/img/slog2/map-massachusetts.jpg" alt="Massachusetts: A Complete State Map"><figcaption>Massachusetts: A Complete State Map</figcaption></figure>
+    <figure class="photo video-tile" data-video="../assets/video/slog2/01-rainfall-animation.mp4"><img src="../assets/img/slog2/map-rainfall-poster.jpg" alt="Rainfall over the South Island, animated"><span class="play-badge">&#9654;</span><figcaption>Rainfall over the South Island (animated)</figcaption></figure>
   </div>
 
   <p>I also went on my first hike since surgery which, while very nerve-racking (it was windy and rainy and steeper than I remembered), was also so exciting.</p>
@@ -99,7 +100,8 @@
 
   <p>The first week drew to a close and we headed back to Christchurch for a brief 20-hour break before the next week began!</p>
 
-  <p><strong>&ndash; &ndash; Week 1 Field Camp Menu &ndash; &ndash;</strong></p>
+  <div class="menu">
+  <p class="menu-title">&ndash; &ndash; Week 1 Field Camp Menu &ndash; &ndash;</p>
   <ul>
     <li>Night 1: Aloo Palak, Butter Chicken, and Naan</li>
     <li>Night 2: Enchiladas (Beef and Smoky Black Bean), Corn and Bean Salsa, Guac and Pico</li>
@@ -107,6 +109,7 @@
     <li>Night 4: Chili, SOTD: Beet Balsamic</li>
     <li>Night 5: Thai Curry, SOTD: Sweet chili balsamic + Beet Balsamic, Rice Pudding</li>
   </ul>
+  </div>
 
   <p>The next week of field camp was at Aoraki/Mt. Cook National Park, which I was quite excited for. We drove down, and I got Toby as a driving buddy, which was lovely.</p>
 
@@ -144,7 +147,8 @@
   </div>
   <p class="grid-caption">Some pictures from Red Tarns and mapping in the Hooker Valley</p>
 
-  <p><strong>&ndash; &ndash; Week 2 Field Camp Menu &ndash; &ndash;</strong></p>
+  <div class="menu">
+  <p class="menu-title">&ndash; &ndash; Week 2 Field Camp Menu &ndash; &ndash;</p>
   <ul>
     <li>Morning 1: Pancakes, Scrambled Eggs, Bacon, Breakfast Potatoes, Caramelized Onion + Apple Sausage</li>
     <li>Night 2: Curry + Root Vegetable Soup, Bread, SOTD: Lemon Honey Vinaigrette, Lemon Custard</li>
@@ -152,6 +156,7 @@
     <li>Night 4: Crispy Soy Chicken + Tofu, Veggie Stir Fry, SOTD: Sesame Honey Mustard</li>
     <li>Night 5: Mashed Potatoes, Gravy, Butternut Squash, Roast Chicken, Mac n&rsquo; Cheese</li>
   </ul>
+  </div>
 
   <p>My highlight of field camp for sure was getting closer with Natasha, Lucy (see below), and Toby (gonna have to wait a bit longer on this one). Stay tuned for the next Toby-heavy slog where we go bikepacking on the #wilduntamedbush of the west coast!</p>
 
@@ -240,6 +245,45 @@
       });
     });
   });
+})();
+</script>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged map">
+  <button class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
+  <div id="lightbox-content"></div>
+</div>
+<script>
+(function () {
+  var box = document.getElementById('lightbox');
+  var content = document.getElementById('lightbox-content');
+  var closeBtn = document.getElementById('lightbox-close');
+  function close() {
+    box.classList.remove('open');
+    content.innerHTML = '';
+  }
+  document.querySelectorAll('.map-grid figure.photo').forEach(function (fig) {
+    fig.addEventListener('click', function () {
+      var videoSrc = fig.getAttribute('data-video');
+      if (videoSrc) {
+        var v = document.createElement('video');
+        v.src = videoSrc;
+        v.controls = true;
+        v.autoplay = true;
+        v.playsInline = true;
+        v.loop = true;
+        content.appendChild(v);
+      } else {
+        var img = fig.querySelector('img');
+        var big = document.createElement('img');
+        big.src = img.src;
+        big.alt = img.alt;
+        content.appendChild(big);
+      }
+      box.classList.add('open');
+    });
+  });
+  closeBtn.addEventListener('click', close);
+  box.addEventListener('click', function (e) { if (e.target === box) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('open')) close(); });
 })();
 </script>
 </body>
