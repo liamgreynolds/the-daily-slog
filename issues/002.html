@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=8">
+<link rel="stylesheet" href="../assets/css/style.css?v=9">
 </head>
 <body>
 <nav class="topnav">
@@ -82,7 +82,7 @@
     <figure class="photo"><img src="../assets/img/slog2/map-song-of-the-rain-shadow.png" alt="Song of the Rain Shadow"><figcaption>Song of the Rain Shadow</figcaption></figure>
     <figure class="photo"><img src="../assets/img/slog2/map-snowtober.png" alt="Snowtober"><figcaption>Snowtober</figcaption></figure>
     <figure class="photo"><img src="../assets/img/slog2/map-massachusetts.jpg" alt="Massachusetts: A Complete State Map"><figcaption>Massachusetts: A Complete State Map</figcaption></figure>
-    <figure class="photo video-tile" data-video="../assets/video/slog2/01-rainfall-animation.mp4"><img src="../assets/img/slog2/map-rainfall-poster.jpg" alt="Rainfall over the South Island, animated"><span class="play-badge">&#9654;</span><figcaption>Rainfall over the South Island (animated)</figcaption></figure>
+    <figure class="photo video-tile" data-youtube="UbaiWvuMygg"><img src="../assets/img/slog2/map-rainfall-poster.jpg" alt="Rainfall over the South Island, animated"><span class="play-badge">&#9654;</span><figcaption>Rainfall over the South Island (animated)</figcaption></figure>
   </div>
 
   <p>I also went on my first hike since surgery which, while very nerve-racking (it was windy and rainy and steeper than I remembered), was also so exciting.</p>
@@ -125,7 +125,7 @@
 
   <figure class="photo"><img src="../assets/img/slog2/09-aoraki-sunset.jpg" alt="Aoraki/Mt. Cook glowing pink at sunset"></figure>
 
-  <figure class="photo"><video controls preload="metadata" playsinline poster="../assets/img/slog2/10-video-students.jpg" src="../assets/video/slog2/01-students-sunset.mp4"></video><figcaption>All the students having a joyous time in the beautiful views</figcaption></figure>
+  <figure class="photo"><iframe class="yt-wide" src="https://www.youtube-nocookie.com/embed/XvBQLrxuLuo" title="Field camp students at sunset" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><figcaption>All the students having a joyous time in the beautiful views</figcaption></figure>
 
   <p>The next day we went up Husky Flat, a hike next to the Tasman Glacier, which holds &frac13; of all the glacial ice in New Zealand! It&rsquo;s amazing up there and there&rsquo;s a super cool washout.</p>
 
@@ -263,8 +263,15 @@
   }
   document.querySelectorAll('.map-grid figure.photo').forEach(function (fig) {
     fig.addEventListener('click', function () {
-      var videoSrc = fig.getAttribute('data-video');
-      if (videoSrc) {
+      var ytId = fig.getAttribute('data-youtube');
+      if (ytId) {
+        var f = document.createElement('iframe');
+        f.src = 'https://www.youtube-nocookie.com/embed/' + ytId + '?autoplay=1&rel=0&loop=1&playlist=' + ytId;
+        f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        f.allowFullscreen = true;
+        content.appendChild(f);
+      } else if (fig.getAttribute('data-video')) {
+        var videoSrc = fig.getAttribute('data-video');
         var v = document.createElement('video');
         v.src = videoSrc;
         v.controls = true;

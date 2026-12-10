@@ -179,6 +179,9 @@ figure.photo figcaption {
 .photo-grid figure.photo { margin: 0; }
 
 figure.photo video { width: 100%; display: block; }
+figure.photo iframe { width: 100%; display: block; border: 0; }
+figure.photo iframe.yt-wide { aspect-ratio: 16 / 9; }
+figure.photo iframe.yt-vertical { aspect-ratio: 9 / 16; max-width: 360px; margin: 0 auto; }
 
 /* Top nav with All Slogs dropdown */
 .topnav {
@@ -509,6 +512,7 @@ figure.photo video { width: 100%; display: block; }
   height: auto;
   display: block;
 }
+.lightbox iframe { width: min(94vw, 1000px, calc(90vh * 1.282)); aspect-ratio: 1272 / 992; border: 0; display: block; }
 .lightbox-close {
   position: absolute;
   top: 10px;
