@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=8">
+<link rel="stylesheet" href="../assets/css/style.css?v=10">
 </head>
 <body>
 <nav class="topnav">
@@ -94,6 +94,19 @@
   </ul>
 
   <p>I fell asleep, and when I awoke, the next issue of the Daily slog began&hellip;</p>
+
+  <section class="comments" data-comments="001" hidden>
+    <h2>Comments</h2>
+    <p class="comments-status">Loading comments…</p>
+    <div class="comments-list"></div>
+    <form class="comments-form">
+      <input type="text" name="name" maxlength="60" placeholder="Your name" required>
+      <textarea name="body" maxlength="2000" placeholder="Say hello…" required></textarea>
+      <input type="text" name="website" class="comments-honeypot" tabindex="-1" autocomplete="off">
+      <button type="submit">Post comment</button>
+    </form>
+  </section>
+  <script src="../assets/js/comments.js"></script>
 
   <nav class="issue-nav">
     <p><a href="../index.html">&larr; All issues</a></p>

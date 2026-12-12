@@ -525,3 +525,27 @@ figure.photo iframe.yt-vertical { aspect-ratio: 9 / 16; max-width: 360px; margin
   cursor: pointer;
   padding: 4px 10px;
 }
+/* Append to assets/css/style.css — matches Slog theme (#2e4b34, Jost Light) */
+.comments { margin-top: 56px; border-top: 1px solid #d8ddd2; padding-top: 8px; }
+.comments h2 { margin-bottom: 4px; }
+.comments-status { color: #666; font-size: 16px; }
+.comment { padding: 14px 0; border-bottom: 1px solid #e7eae0; }
+.comment-head { margin: 0; font-size: 16px; }
+.comment-head strong { font-weight: 400; color: #2e4b34; }
+.comment-head span { color: #888; }
+.comment-body { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: break-word; }
+.comments-form { margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+.comments-form input[type="text"],
+.comments-form textarea {
+  font: inherit; font-weight: 300; padding: 12px 14px;
+  border: 1px solid #c9d1c2; border-radius: 8px; background: #fff; width: 100%;
+}
+.comments-form textarea { min-height: 110px; resize: vertical; }
+.comments-form button {
+  font: inherit; font-weight: 400; align-self: flex-start;
+  background: #2e4b34; color: #fff; border: 0; border-radius: 8px;
+  padding: 12px 22px; cursor: pointer;
+}
+.comments-form button:hover { background: #223826; }
+.comments-form button:disabled { opacity: 0.6; cursor: default; }
+.comments-honeypot { position: absolute; left: -9999px; }
