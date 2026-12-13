@@ -567,3 +567,20 @@ figure.photo iframe.yt-vertical { aspect-ratio: 9 / 16; max-width: 360px; margin
   background: none; color: #666; border: 1px solid #c9d1c2;
 }
 .reply-form .reply-cancel:hover { background: #e9efe6; }
+
+/* Slog 3 day headers: big white text on a full-width green stripe */
+.day-stripe {
+  background: #2e4b34;
+  color: #fff;
+  font-size: 56px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-align: center;
+  padding: 18px 16px;
+  margin: 44px 0 32px;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+}
+@media (max-width: 600px) {
+  .day-stripe { font-size: 40px; }
+}
