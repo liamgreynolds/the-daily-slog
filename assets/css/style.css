@@ -549,3 +549,21 @@ figure.photo iframe.yt-vertical { aspect-ratio: 9 / 16; max-width: 360px; margin
 .comments-form button:hover { background: #223826; }
 .comments-form button:disabled { opacity: 0.6; cursor: default; }
 .comments-honeypot { position: absolute; left: -9999px; }
+
+/* Comment replies */
+.comment-thread { border-bottom: 1px solid #e7eae0; }
+.comment-thread .comment { border-bottom: 0; }
+.comment-replies { margin-left: 28px; border-left: 2px solid #e7eae0; padding-left: 18px; }
+.comment-replies .comment { padding: 10px 0; }
+.reply-button {
+  font: inherit; font-size: 15px; font-weight: 400; color: #2e4b34;
+  background: none; border: 0; padding: 4px 0; cursor: pointer;
+}
+.reply-button:hover { text-decoration: underline; }
+.reply-form { margin: 12px 0 8px; }
+.reply-form textarea { min-height: 80px; }
+.reply-form-row { display: flex; gap: 10px; align-items: center; }
+.reply-form .reply-cancel {
+  background: none; color: #666; border: 1px solid #c9d1c2;
+}
+.reply-form .reply-cancel:hover { background: #e9efe6; }
