@@ -584,3 +584,51 @@ figure.photo iframe.yt-vertical { aspect-ratio: 9 / 16; max-width: 360px; margin
 @media (max-width: 600px) {
   .day-stripe { font-size: 40px; }
 }
+
+/* Recent slogs (homepage) */
+main:has(.recent-slogs) { max-width: 960px; }
+.recent-slogs h2 { text-align: center; margin-top: 0; }
+.slog-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 20px;
+}
+.slog-card {
+  display: block;
+  text-decoration: none;
+  color: #222;
+  background: #fff;
+  border: 1px solid #e2e0d5;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.slog-card:hover {
+  color: #222;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(46, 75, 52, 0.16);
+}
+.slog-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.slog-card-title {
+  display: block;
+  font-weight: 400;
+  font-size: 19px;
+  line-height: 1.35;
+  padding: 14px 16px 2px;
+}
+.slog-card-date {
+  display: block;
+  font-size: 15px;
+  color: #6b7263;
+  padding: 0 16px 16px;
+}
+@media (max-width: 700px) {
+  .slog-cards { grid-template-columns: 1fr; }
+  .slog-card img { aspect-ratio: 16 / 9; }
+}
