@@ -632,3 +632,26 @@ main:has(.recent-slogs) { max-width: 960px; }
   .slog-cards { grid-template-columns: 1fr; }
   .slog-card img { aspect-ratio: 16 / 9; }
 }
+
+/* Slideshow (Slog 4 road trip photos) */
+.slideshow { margin: 24px 0; }
+.slideshow-stage { position: relative; background: #101410; }
+.slideshow-stage img { width: 100%; height: min(70vh, 560px); object-fit: contain; display: none; }
+.slideshow-stage img.active { display: block; }
+.slideshow-btn {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  background: rgba(46, 75, 52, 0.75); color: #fff; border: none;
+  width: 44px; height: 44px; border-radius: 50%; font-size: 22px;
+  cursor: pointer; line-height: 1;
+}
+.slideshow-btn:hover { background: rgba(46, 75, 52, 0.95); }
+.slideshow-prev { left: 12px; }
+.slideshow-next { right: 12px; }
+.slideshow-count {
+  position: absolute; bottom: 10px; right: 14px; color: #fff;
+  font-size: 14px; text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+}
+.map-placeholder {
+  border: 2px dashed #2e4b34; color: #2e4b34; text-align: center;
+  padding: 48px 20px; margin: 24px 0; font-style: italic; background: #f2f5ef;
+}
