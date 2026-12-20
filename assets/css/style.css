@@ -655,3 +655,12 @@ main:has(.recent-slogs) { max-width: 960px; }
   border: 2px dashed #2e4b34; color: #2e4b34; text-align: center;
   padding: 48px 20px; margin: 24px 0; font-style: italic; background: #f2f5ef;
 }
+
+/* Expandable map: click to open, scroll/pinch to zoom, drag to pan */
+figure.photo.expandable { cursor: zoom-in; }
+.map-lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.92); display: none; z-index: 300; overflow: hidden; touch-action: none; }
+.map-lightbox.open { display: block; }
+.map-lightbox img { position: absolute; left: 50%; top: 50%; max-width: 96vw; max-height: 92vh; transform-origin: center; user-select: none; -webkit-user-drag: none; cursor: grab; }
+.map-lightbox img:active { cursor: grabbing; }
+.map-lightbox-close { position: absolute; top: 10px; right: 18px; background: none; border: none; color: #fff; font-size: 36px; line-height: 1; cursor: pointer; padding: 4px 10px; z-index: 2; }
+.map-lightbox-hint { position: absolute; bottom: 14px; left: 0; right: 0; text-align: center; color: rgba(255,255,255,0.75); font-size: 14px; pointer-events: none; }

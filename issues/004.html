@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=14">
+<link rel="stylesheet" href="../assets/css/style.css?v=15">
 </head>
 <body>
 <nav class="topnav">
@@ -119,7 +119,7 @@
 
   <p>The next morning I was out by 730 am. It was an uneventful trip down the valley, although the forest and river were beautiful. In case you were wondering what the hell I actually did, here is a map I made! Unfortunately I am currently too tired to make one of those maps that tells you where tf nelson lakes is, so you will have to settle for this apple maps screenshot and your imagination.</p>
 
-  <figure class="photo"><img src="../assets/img/slog4/19-route-map.jpg" alt="Liam's map: My Trip to Nelson Lakes, showing Day 1, Day 2, Day 2 intended, and Day 3 routes around Lake Rotoiti, Angelus Hut and Speargrass Hut"></figure>
+  <figure class="photo expandable" title="Click to enlarge"><img src="../assets/img/slog4/19-route-map.jpg" alt="Liam's map: My Trip to Nelson Lakes, showing Day 1, Day 2, Day 2 intended, and Day 3 routes around Lake Rotoiti, Angelus Hut and Speargrass Hut"></figure>
 
   <figure class="photo"><img src="../assets/img/slog4/19-apple-maps.jpg" alt="Apple Maps screenshot showing Nelson Lakes National Park north of Christchurch"></figure>
 
@@ -249,6 +249,60 @@
       });
     });
   });
+})();
+</script>
+
+<div class="map-lightbox" id="map-lightbox" role="dialog" aria-modal="true" aria-label="Enlarged map">
+  <button class="map-lightbox-close" id="map-lightbox-close" aria-label="Close">&times;</button>
+  <img id="map-lightbox-img" alt="">
+  <div class="map-lightbox-hint">Scroll or pinch to zoom &middot; drag to pan &middot; double-click to reset</div>
+</div>
+<script>
+(function () {
+  var box = document.getElementById('map-lightbox');
+  var img = document.getElementById('map-lightbox-img');
+  var scale = 1, tx = 0, ty = 0;
+  function apply() { img.style.transform = 'translate(-50%,-50%) translate(' + tx + 'px,' + ty + 'px) scale(' + scale + ')'; }
+  function reset() { scale = 1; tx = 0; ty = 0; apply(); }
+  function open(src, alt) { img.src = src; img.alt = alt || ''; reset(); box.classList.add('open'); document.body.style.overflow = 'hidden'; }
+  function close() { box.classList.remove('open'); document.body.style.overflow = ''; }
+  document.querySelectorAll('figure.photo.expandable img').forEach(function (im) {
+    im.addEventListener('click', function () { open(im.src, im.alt); });
+  });
+  document.getElementById('map-lightbox-close').addEventListener('click', close);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  box.addEventListener('wheel', function (e) {
+    e.preventDefault();
+    var f = e.deltaY < 0 ? 1.15 : 1 / 1.15;
+    scale = Math.min(8, Math.max(1, scale * f));
+    if (scale === 1) { tx = 0; ty = 0; }
+    apply();
+  }, { passive: false });
+  img.addEventListener('dblclick', function () { scale = scale > 1 ? 1 : 2.5; if (scale === 1) { tx = 0; ty = 0; } apply(); });
+  var pointers = {}, lastDist = 0, dragging = false, lx = 0, ly = 0;
+  box.addEventListener('pointerdown', function (e) {
+    pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+    if (Object.keys(pointers).length === 1) { dragging = true; lx = e.clientX; ly = e.clientY; }
+    if (Object.keys(pointers).length === 2) {
+      var pts = Object.values(pointers);
+      lastDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+    }
+  });
+  box.addEventListener('pointermove', function (e) {
+    if (!pointers[e.pointerId]) return;
+    pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+    var pts = Object.values(pointers);
+    if (pts.length === 2) {
+      var d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      if (lastDist) scale = Math.min(8, Math.max(1, scale * d / lastDist));
+      lastDist = d; apply();
+    } else if (dragging && scale > 1) {
+      tx += e.clientX - lx; ty += e.clientY - ly; lx = e.clientX; ly = e.clientY; apply();
+    }
+  });
+  function up(e) { delete pointers[e.pointerId]; if (!Object.keys(pointers).length) { dragging = false; lastDist = 0; } }
+  box.addEventListener('pointerup', up);
+  box.addEventListener('pointercancel', up);
 })();
 </script>
 </body>
